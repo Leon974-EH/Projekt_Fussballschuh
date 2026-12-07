@@ -1,0 +1,519 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue-dark: #102e4c;
+    --blue: #1673bd;
+    --text: #193653;
+    --muted: #657f98;
+    --border: #dce7f1;
+    --focus: rgba(38, 137, 210, 0.2);
+}
+
+
+/* Allgemein */
+
+body {
+    min-height: 100vh;
+    padding: 45px 15px;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #071b33, #123d68, #1769a5);
+}
+
+
+/* Container */
+
+.container {
+    width: min(100%, 850px);
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
+    animation: appear .6s ease;
+}
+
+
+/* Animation */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Header */
+
+.page-header {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.header-tag,
+.footer-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+}
+
+.header-tag {
+    padding: 9px 17px;
+    margin-bottom: 18px;
+    background: #e8f3ff;
+    border-radius: 30px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: var(--blue-dark);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.page-header > p {
+    color: #7890a8;
+}
+
+.header-line {
+    width: 55px;
+    height: 4px;
+    margin: 22px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #1673bd, #53b6ed);
+}
+
+
+/* Hinweise */
+
+.hint {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.required {
+    color: #b42318;
+    font-weight: bold;
+}
+
+
+/* Name und Vorname */
+
+.name-fields {
+    display: flex;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.field label {
+    margin-bottom: 9px;
+    color: #294968;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fbff;
+    color: var(--text);
+    font: 16px Arial, sans-serif;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color: #2689d2;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(38, 137, 210, .12);
+}
+
+input::placeholder {
+    color: #71869a;
+}
+
+
+/* Tastaturfokus */
+
+input:focus-visible,
+button:focus-visible,
+.brand:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+
+/* Fragen */
+
+.question-group {
+    min-width: 0;
+    margin: 24px 0 0;
+    border: 0;
+}
+
+.question-group legend {
+    margin-bottom: 9px;
+    color: #153b60;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.description {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Markenkarten */
+
+.brands {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.brand {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 155px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 9px;
+    border: 1px solid #e1eaf3;
+    border-radius: 13px;
+    background: #f9fbfe;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.brand:hover {
+    border-color: #5da9e4;
+    background: #edf6ff;
+    transform: translateY(-3px);
+}
+
+.brand input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.brand-name {
+    margin: 10px 0;
+    color: #234766;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.brand img {
+    width: 100%;
+    height: 75px;
+    object-fit: contain;
+}
+
+
+/* Ausgewählte Marke */
+
+.brand:has(input:checked) {
+    border: 2px solid #167dcc;
+    background: #e4f2ff;
+    box-shadow: 0 5px 16px rgba(22, 125, 204, .16);
+}
+
+
+/* Häkchen */
+
+.brand-check {
+    display: none;
+}
+
+.brand:has(input:checked) .brand-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #167dcc;
+}
+
+.brand:has(input:checked) .brand-check::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Sternebewertung */
+
+.rating-hint {
+    margin-bottom: 4px;
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 7px;
+    width: fit-content;
+    margin: 12px 0 20px;
+}
+
+.rating input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.rating label {
+    color: #d2dce6;
+    font-size: 43px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color .15s, transform .15s;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #e9a51c;
+}
+
+.rating input:focus-visible + label {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* E-Mail */
+
+.email-field {
+    margin-top: 12px;
+}
+
+
+/* Meldungen */
+
+.message {
+    display: none;
+    margin: 18px 0;
+    padding: 15px 17px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message--success,
+.message--error {
+    display: block;
+}
+
+.message--success {
+    color: #176536;
+    background: #eaf8ef;
+    border: 1px solid #a8dfb9;
+}
+
+.message--error {
+    color: #922b24;
+    background: #fff1f0;
+    border: 1px solid #e8b9b5;
+}
+
+.message ul {
+    margin: 7px 0 0;
+    padding-left: 20px;
+}
+
+
+/* Fehlerhafte Felder */
+
+[aria-invalid="true"] {
+    border-color: #b42318 !important;
+    box-shadow: 0 0 0 2px rgba(180, 35, 24, .12);
+}
+
+.question-group[aria-invalid="true"] legend {
+    color: #b42318;
+}
+
+
+/* Button */
+
+button {
+    display: flex;
+    min-width: 230px;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 28px auto 5px;
+    padding: 14px 35px;
+    border: 0;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #1267a8, #2699dc);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(38, 137, 210, .25);
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    background: linear-gradient(120deg, #0c528c, #147fc2);
+    transform: translateY(-2px);
+}
+
+button span {
+    font-size: 21px;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e5edf5;
+    text-align: center;
+}
+
+.footer-content {
+    padding: 25px;
+    border: 1px solid #d6e8f8;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #eaf4ff, #dceeff);
+}
+
+.footer-tag {
+    margin-bottom: 10px;
+    font-size: 10px;
+}
+
+.footer-content p {
+    margin-bottom: 8px;
+    color: #214c73;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer-content small {
+    color: #526f8b;
+    font-size: 13px;
+}
+
+
+/* Handy-Ansicht */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .question-group legend {
+        font-size: 17px;
+    }
+
+    .name-fields {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .brands {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .brand img {
+        height: 75px;
+    }
+
+    .rating label {
+        font-size: 38px;
+    }
+
+    button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .footer-content {
+        padding: 22px 12px;
+    }
+
+}
+
+
+/* Sehr kleine Handys */
+
+@media (max-width: 350px) {
+
+    .container {
+        padding: 19px 13px;
+    }
+
+    .brand {
+        padding: 12px 6px;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+}

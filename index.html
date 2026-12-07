@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Umfrage zu Fussballschuh-Marken">
+
+    <title>Laufschuhe Umfrage</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="page-header">
+
+        <span class="header-tag">SPORT  UMFRAGE</span>
+
+        <h1>Schuhe</h1>
+
+        <p>Welche Marke ist die beste?</p>
+
+        <div class="header-line"></div>
+
+    </header>
+
+
+    <form id="survey-form" action="anfrage.php" method="POST" novalidate>
+
+        <p class="hint">
+            Felder mit <span class="required">*</span> sind Pflicht.
+        </p>
+
+
+
+        <div class="name-fields">
+
+            <div class="field">
+
+                <label for="name">
+                    Name <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Dein Name"
+                    maxlength="100"
+                    autocomplete="family-name"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="vorname">
+                    Vorname <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="vorname"
+                    name="vorname"
+                    placeholder="Dein Vorname"
+                    maxlength="100"
+                    autocomplete="given-name"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <!-- Markenauswahl -->
+
+        <fieldset class="question-group" id="brand-group">
+
+            <legend>
+                Welche Marke findest du am besten?
+                <span class="required">*</span>
+            </legend>
+
+            <p class="description">
+                Wähle deine bevorzugte Fussballschuh-Marke aus.
+            </p>
+
+
+            <div class="brands">
+
+                <label class="brand">
+
+                    <input type="radio" name="marke" value="Nike" required>
+
+                    <span class="brand-check"></span>
+
+                    <span class="brand-name">Nike</span>
+
+                    <img src="Bilder/nike.jpg" alt="Nike Fussballschuhe">
+
+                </label>
+
+
+                <label class="brand">
+
+                    <input type="radio" name="marke" value="Adidas">
+
+                    <span class="brand-check"></span>
+
+                    <span class="brand-name">Adidas</span>
+
+                    <img src="Bilder/adidas.jpg" alt="Adidas Fussballschuhe">
+
+                </label>
+
+
+                <label class="brand">
+
+                    <input type="radio" name="marke" value="Puma">
+
+                    <span class="brand-check"></span>
+
+                    <span class="brand-name">Puma</span>
+
+                    <img src="Bilder/puma.avif" alt="Puma Fussballschuhe">
+
+                </label>
+
+
+                <label class="brand">
+
+                    <input type="radio" name="marke" value="Skechers">
+
+                    <span class="brand-check"></span>
+
+                    <span class="brand-name">Skechers</span>
+
+                    <img src="Bilder/skechers.jpg" alt="Skechers Fussballschuhe">
+
+                </label>
+
+
+                <label class="brand">
+
+                    <input type="radio" name="marke" value="On">
+
+                    <span class="brand-check"></span>
+
+                    <span class="brand-name">On</span>
+
+                    <img src="Bilder/on.jpg" alt="Mizuno Fussballschuhe">
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- Bewertung -->
+
+        <fieldset class="question-group" id="rating-group">
+
+            <legend>
+                Wie bewertest du Fussballschuhe?
+                <span class="required">*</span>
+            </legend>
+
+            <p class="description">
+                Bewerte deine Erfahrungen mit Fussballschuhen.
+            </p>
+
+            <p class="hint rating-hint">
+                1 Stern = schlecht, 5 Sterne = sehr gut
+            </p>
+
+
+            <div class="rating" role="radiogroup" aria-label="Bewertung von 1 bis 5 Sternen">
+
+                <input type="radio" id="star5" name="bewertung" value="5" required>
+                <label for="star5" aria-label="5 Sterne">★</label>
+
+                <input type="radio" id="star4" name="bewertung" value="4">
+                <label for="star4" aria-label="4 Sterne">★</label>
+
+                <input type="radio" id="star3" name="bewertung" value="3">
+                <label for="star3" aria-label="3 Sterne">★</label>
+
+                <input type="radio" id="star2" name="bewertung" value="2">
+                <label for="star2" aria-label="2 Sterne">★</label>
+
+                <input type="radio" id="star1" name="bewertung" value="1">
+                <label for="star1" aria-label="1 Stern">★</label>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- E-Mail -->
+
+        <div class="field email-field">
+
+            <label for="mail">E-Mail (optional)</label>
+
+            <input
+                type="email"
+                id="mail"
+                name="mail"
+                placeholder="Deine E-Mail-Adresse"
+                maxlength="254"
+                autocomplete="email">
+
+        </div>
+
+
+        <!-- Fehlermeldungen -->
+
+        <div
+            id="message"
+            class="message"
+            role="alert"
+            aria-live="assertive"
+            tabindex="-1">
+        </div>
+
+
+        <!-- Senden -->
+
+        <button type="submit" id="submit-button">
+
+            Umfrage absenden <span>→</span>
+
+        </button>
+
+    </form>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <span class="footer-tag">VIELEN DANK</span>
+
+            <p>Danke für deine Teilnahme!</p>
+
+            <small>Deine Meinung zählt.</small>
+
+        </div>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
